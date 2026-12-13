@@ -10,13 +10,13 @@ This is a personal Claude Code skills repository. Each skill is a self-contained
 
 ```
 ljg-skills/
-├── ljg-*/              # Each skill is a directory with "ljg-" prefix
+├── skills/ljg-*/              # Each skill is a directory with "ljg-" prefix
 │   ├── SKILL.md        # Skill definition with YAML frontmatter
 │   ├── references/     # Reference docs for complex skills
 │   ├── assets/         # Templates, images, scripts
 │   └── scripts/        # Helper scripts (bash, node)
 ├── README.md
-└── .gitignore          # Ignores everything except ljg-*/ and specific files
+└── .gitignore          # Ignores everything except skills/, scripts/ and selected files
 ```
 
 ## Skill Format
@@ -36,15 +36,8 @@ version: "x.x.x"
 
 ## Skill Inventory
 
-| Skill | Purpose | External Dependencies |
-|-------|---------|----------------------|
-| `ljg-card` | Content → PNG visuals (long cards, infographs, posters) | Node.js + Playwright |
-| `ljg-paper` | Academic paper analysis pipeline | None |
-| `ljg-paper-flow` | Paper workflow (paper + card combined) | None |
-| `ljg-plain` | Plain language rewriter | None |
-| `ljg-skill-map` | Visual overview of installed skills | Bash |
-| `ljg-word` | English word deep-dive | None |
-| `ljg-writes` | Writing engine for thinking through ideas | None |
+Use `skills/ljg-*/SKILL.md` as the inventory. Check the selected skill for dependencies.
+Within applicable safety, authorization and project constraints, the user's current instructions take precedence over skill guidance.
 
 ## Commands
 
@@ -53,13 +46,13 @@ version: "x.x.x"
 `ljg-card` requires Playwright for screenshot capture:
 
 ```bash
-cd ljg-card && npm install && npx playwright install chromium
+cd skills/ljg-card && npm install && npx playwright install chromium
 ```
 
 ### Test ljg-skill-map Scanner
 
 ```bash
-bash ljg-skill-map/scripts/scan.sh
+bash skills/ljg-skill-map/scripts/scan.sh
 ```
 
 ### Install Skills (for users)
@@ -67,7 +60,7 @@ bash ljg-skill-map/scripts/scan.sh
 ```bash
 # Copy all skills to Claude Code
 mkdir -p ~/.claude/skills
-cp -r ljg-* ~/.claude/skills/
+cp -r skills/ljg-* ~/.claude/skills/
 ```
 
 ## Architecture Notes
@@ -115,7 +108,5 @@ The most complex skill with multiple rendering modes:
 
 ## Testing Changes
 
-After modifying a skill:
-1. Copy to `~/.claude/skills/`
-2. Restart Claude Code to reload skills
-3. Test via natural language trigger or `/skill-name`
+Validate the frontmatter, referenced files, intended trigger and a nearby non-trigger.
+For installation tests, use an isolated skill directory. Reload the client if needed.
